@@ -2,7 +2,7 @@ package day1
 
 import (
 	"fmt"
-	"sort"
+	"slices"
 	"strconv"
 
 	"github.com/justinbather/advent-of-code/2026/internal"
@@ -19,24 +19,21 @@ func Run(test bool) {
 	}
 
 	seen := make(map[string]int)
+	// O(n)
 	for s.Scan() {
 		line := s.Text()
-		_, ok := seen[line]
-		if ok {
-			seen[line] += 1
-		} else {
-			seen[line] = 1
-		}
+		seen[line] += 1
 	}
 
 	var arr []entry
 
+	//O(n) again... -> 0(2n)
 	for itemId, count := range seen {
 		id, _ := strconv.Atoi(itemId)
 		arr = append(arr, entry{count: count, id: id})
 	}
 
-	sort.Slice(arr, func(i, j int) bool { return arr[i].count < arr[j].count })
+	slices.SortFunc(arr, func(a entry, b entry) int { return a.count - b.count })
 
 	product := arr[0].id * arr[1].id * arr[2].id
 
