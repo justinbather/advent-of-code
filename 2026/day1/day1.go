@@ -36,7 +36,7 @@ func Run(test bool) {
 		arr = append(arr, entry{count: count, id: id})
 	}
 
-	sort.Slice(arr, func(i, j int) bool { return arr[i].count > arr[j].count })
+	sort.Slice(arr, func(i, j int) bool { return arr[i].count < arr[j].count })
 
 	product := arr[0].id * arr[1].id * arr[2].id
 
