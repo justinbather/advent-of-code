@@ -24,7 +24,7 @@ func Run(test bool) {
 	sum := 0
 	for s.Scan() {
 		pairs := parseLine(s.Text())
-		if rangeIncludes(pairs[0][0], pairs[0][1], pairs[1][0], pairs[1][1]) || rangeIncludes(pairs[1][0], pairs[1][1], pairs[0][0], pairs[0][1]) {
+		if rangeOverlaps(pairs[0][0], pairs[0][1], pairs[1][0], pairs[1][1]) || rangeOverlaps(pairs[1][0], pairs[1][1], pairs[0][0], pairs[0][1]) {
 			sum++
 		}
 	}
@@ -45,8 +45,8 @@ func parseLine(line string) [][]int {
 	return [][]int{{elf1Val1, elf1Val2}, {elf2Val1, elf2Val2}}
 }
 
-func rangeIncludes(rangeStart, rangeEnd, includesStart, includesEnd int) bool {
-	return rangeStart <= includesStart && rangeEnd >= includesEnd
+func rangeOverlaps(elf1Start, elf1End, elf2Start, elf2End int) bool {
+	return elf1Start <= elf2End && elf1End >= elf2Start
 }
 
 func open(path string) *os.File {
